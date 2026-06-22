@@ -157,7 +157,5 @@ bunx drizzle-kit studio   # Open Drizzle Studio (DB GUI)
 3. **History** — Each conversation and its messages are stored in PostgreSQL. The sidebar loads history via `useHistory` and navigates with `startTransition` for instant, blink-free transitions.
 4. **Models** — On load, the app fetches available models from both providers and populates the dropdown. The selected model and provider are persisted in `localStorage`.
 
-## License
 
-MIT
 
