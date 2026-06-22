@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chat+
+
+A production-ready AI chat web app built with Next.js 15 (App Router).
+
+## Features
+
+- **Dual Provider Support** — Toggle between OpenAI and OpenRouter
+- **OpenAI Models** — GPT-5.5, GPT-5, GPT-4.1, GPT-4o, GPT-4o Mini, o3, o4 Mini, o4 Mini High
+- **OpenRouter** — All free models available on OpenRouter
+- **Streaming Responses** — Real-time token-by-token output via SSE
+- **Conversation History** — Persisted in PostgreSQL with full message history
+- **Image Attachments** — Paste or upload images for vision models
+- **Dark Theme** — Custom dark UI with accent colors
+- **Rate Limiting** — Token bucket (20 req/min per IP)
+- **Stop Generation** — Abort streaming mid-response
+- **Responsive** — Mobile sidebar overlay, desktop persistent sidebar
+
+## Tech Stack
+
+- **Framework:** Next.js 15 (App Router, Turbopack)
+- **Language:** TypeScript (strict)
+- **Database:** PostgreSQL + Drizzle ORM
+- **State:** Zustand with persist middleware
+- **Styling:** Tailwind CSS v4
+- **AI:** OpenAI API + OpenRouter API
+- **Markdown:** react-markdown + remark-gfm + react-syntax-highlighter
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/
+│   │   ├── chat/route.ts        # Streaming chat endpoint
+│   │   ├── models/route.ts      # Models list (both providers)
+│   │   ├── history/route.ts     # Conversation history CRUD
+│   │   └── upload/route.ts      # Image upload
+│   ├── chat/[id]/               # Conversation page
+│   ├── page.tsx                 # Home / new chat
+│   └── layout.tsx               # Root layout
+├── components/
+│   ├── chat/                    # ChatWindow, ChatInput, ChatMessage, ModelSelector
+│   └── layout/                  # AppShell with sidebar
+├── hooks/                       # useChat, useModels, useHistory
+├── lib/
+│   ├── openai.ts                # OpenAI client
+│   ├── openrouter.ts            # OpenRouter client
+│   ├── db.ts                    # PostgreSQL connection (Drizzle)
+│   ├── models.ts                # Model list fetcher (both providers)
+│   ├── queries.ts               # Database queries
+│   ├── rate-limit.ts            # Token bucket rate limiter
+│   └── env.ts                   # Environment validation (Zod)
+├── store/                       # Zustand store
+└── types/                       # TypeScript interfaces
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ or Bun
+- PostgreSQL running locally
+
+### Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+# Install dependencies
+bun install
+
+# Set up environment variables (edit .env with your keys)
+cp .env.example .env
+
+# Push database schema
+bunx drizzle-kit push
+
+# Start dev server
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Description |
+|----------|-------------|
+| `DATABASE_URL` | PostgreSQL connection string |
+| `OPENROUTER_API_KEY` | API key from OpenRouter |
+| `OPENAI_API_KEY` | API key from OpenAI |
+| `NEXT_PUBLIC_APP_URL` | Public URL of the app |
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+bun dev       # Start development server
+bun build     # Production build
+bun start     # Start production server
+bun lint      # Run ESLint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
